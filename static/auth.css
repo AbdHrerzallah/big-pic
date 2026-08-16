@@ -1,0 +1,291 @@
+/* ============ REGISTRATION PAGE SPECIFIC STYLES ============ */
+
+/* Form Hints */
+.form-hint {
+    display: block;
+    color: #a0aec0;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+/* Password Input */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 45px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    color: #a0aec0;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #667eea;
+}
+
+/* Password Strength */
+.password-strength {
+    margin-top: 0.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.password-strength-bar {
+    height: 100%;
+    width: 0;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.password-strength-bar.weak {
+    width: 33%;
+    background: #fc8181;
+}
+
+.password-strength-bar.medium {
+    width: 66%;
+    background: #ed8936;
+}
+
+.password-strength-bar.strong {
+    width: 100%;
+    background: #48bb78;
+}
+
+/* Skill Selection */
+.skill-selection {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.skill-select {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    transition: all 0.3s;
+}
+
+.skill-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.selected-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 50px;
+    padding: 0.75rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 2px dashed #e2e8f0;
+    margin-bottom: 0.75rem;
+    align-items: center;
+}
+
+.empty-skills-hint {
+    color: #a0aec0;
+    font-size: 0.85rem;
+    width: 100%;
+    text-align: center;
+}
+
+.skill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #667eea;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+    animation: skillPop 0.3s ease;
+}
+
+@keyframes skillPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.skill-item .skill-name {
+    font-weight: 500;
+    color: #2d3748;
+    font-size: 0.9rem;
+}
+
+.skill-item .remove-skill {
+    background: none;
+    border: none;
+    color: #fc8181;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.skill-item .remove-skill:hover {
+    transform: scale(1.2);
+    color: #e53e3e;
+}
+
+/* Skill Categories */
+.skill-categories {
+    margin-top: 0.5rem;
+}
+
+.category-hint {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0 0 0.5rem 0;
+}
+
+.category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.category-skill-btn {
+    padding: 4px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    background: white;
+    color: #4a5568;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.category-skill-btn:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+/* Terms */
+.terms-group {
+    margin-top: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #4a5568;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checkbox-label a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+    .skill-selection {
+        flex-direction: column;
+    }
+    
+    .skill-select {
+        width: 100%;
+    }
+    
+    .category-tags {
+        flex-direction: column;
+    }
+    
+    .category-skill-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .checkbox-label {
+        font-size: 0.8rem;
+    }
+}
+
+/* Dark Mode Support (optional) */
+@media (prefers-color-scheme: dark) {
+    .selected-skills {
+        background: #1a202c;
+        border-color: #4a5568;
+    }
+    
+    .skill-item {
+        background: #2d3748;
+        border-color: #667eea;
+    }
+    
+    .skill-item .skill-name {
+        color: #f7fafc;
+    }
+    
+    .skill-select {
+        background: #2d3748;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+    
+    .category-skill-btn {
+        background: #2d3748;
+        color: #e2e8f0;
+        border-color: #4a5568;
+    }
+    
+    .category-skill-btn:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .empty-skills-hint {
+        color: #718096;
+    }
+    
+    .form-hint {
+        color: #718096;
+    }
+    
+    .checkbox-label {
+        color: #e2e8f0;
+    }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - Big Pic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .course-detail {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+        .course-header h1 { font-size: 2rem; margin: 0; }
+        .course-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .course-meta .item { display: flex; align-items: center; gap: 8px; }
+        .course-meta .item .label { font-weight: 600; color: var(--gray); }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .skill-list .skill {
+            background: var(--bg);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .match-result {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 16px 0;
+            text-align: center;
+        }
+        .match-result.perfect { background: #D5F5E3; border: 2px solid var(--success); }
+        .match-result.good { background: #FDEBD0; border: 2px solid var(--warning); }
+        .match-result.low { background: #FADBD8; border: 2px solid var(--danger); }
+        .match-result .icon { font-size: 3rem; }
+        .match-result h4 { margin: 8px 0; }
+        
+        .skill-check-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 12px 0;
+        }
+        .skill-check-list .check {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .skill-check-list .check.has { background: #D5F5E3; color: #1A7A42; }
+        .skill-check-list .check.missing { background: #FADBD8; color: #B03A2E; }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span class="nav-brand-icon">🎯</span> Big Pic</a>
+            <ul class="nav-menu">
+                <li><a href="/recommendations">💕 Matches</a></li>
+                <li><a href="/courses" class="active">📚 Courses</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a href="/logout">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <a href="/courses" class="back-link">← Back to Courses</a>
+        
+        <div id="courseContainer">
+            <div style="text-align:center;padding:40px;color:var(--gray);">
+                <span style="font-size:2rem;display:block;margin-bottom:8px;">⏳</span>
+                Loading course details...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let courseData = null;
+        let userSkills = [];
+
+        async function loadCourse() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) { window.location.href = '/login'; return; }
+                
+                const courseId = window.location.pathname.split('/').pop();
+                
+                const response = await fetch(`/api/course/${courseId}`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (!response.ok) {
+                    if (response.status === 404) throw new Error('Course not found');
+                    throw new Error('Failed to load course');
+                }
+                
+                const data = await response.json();
+                courseData = data.course;
+                
+                // Load user skills
+                const skillsResponse = await fetch('/api/user/skills', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const skillsData = await skillsResponse.json();
+                userSkills = skillsData.skills || [];
+                
+                renderCourse();
+                checkMatch();
+                
+            } catch (error) {
+                document.getElementById('courseContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">😅</div>
+                        <h3>${error.message}</h3>
+                        <a href="/courses" class="btn btn-primary">Browse Courses</a>
+                    </div>
+                `;
+            }
+        }
+
+        function renderCourse() {
+            const container = document.getElementById('courseContainer');
+            
+            let html = `
+                <div class="course-detail">
+                    <div class="course-header">
+                        <h1>${courseData.title}</h1>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <span class="badge badge-${courseData.level.toLowerCase()}">${courseData.level}</span>
+                            <span class="badge badge-category">${courseData.category}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-meta">
+                        <div class="item"><span class="label">👨‍🏫 Instructor:</span> ${courseData.instructor}</div>
+                        <div class="item"><span class="label">📅 Level:</span> ${courseData.level}</div>
+                        <div class="item"><span class="label">🏷️ Category:</span> ${courseData.category}</div>
+                    </div>
+                    
+                    <div style="margin:16px 0;">
+                        <h3>📖 About This Course</h3>
+                        <p style="color:var(--dark);line-height:1.8;">${courseData.description}</p>
+                    </div>
+                    
+                    <div style="margin:16px 0;">
+                        <h3>🎯 Required Skills</h3>
+                        ${courseData.required_skills.length === 0 ? 
+                            '<p style="color:var(--gray);">🌟 No prerequisites required! Open to all learners.</p>' :
+                            `<div class="skill-list">${courseData.required_skills.map(s => `<span class="skill">${s}</span>`).join('')}</div>`
+                        }
+                    </div>
+                    
+                    <div id="matchResult" style="margin:16px 0;"></div>
+                    
+                    <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+                        <button class="btn btn-primary" onclick="enrollCourse()" style="flex:1;">📚 Enroll Now</button>
+                        <button class="btn btn-secondary" onclick="saveCourse()" style="flex:1;">💾 Save for Later</button>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function checkMatch() {
+            const container = document.getElementById('matchResult');
+            
+            if (userSkills.length === 0) {
+                container.innerHTML = `
+                    <div class="match-result low">
+                        <div class="icon">⚠️</div>
+                        <h4>No Skills Added</h4>
+                        <p>Add skills to your profile to check your match!</p>
+                        <a href="/profile" class="btn btn-secondary btn-sm">Add Skills</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const required = courseData.required_skills || [];
+            const has = required.filter(s => userSkills.includes(s));
+            const missing = required.filter(s => !userSkills.includes(s));
+            
+            const percentage = required.length > 0 ? Math.round((has.length / required.length) * 100) : 100;
+            
+            let type = 'low';
+            let icon = '😅';
+            let title = 'Low Match';
+            let message = 'You need more skills for this course.';
+            
+            if (percentage === 100 && required.length > 0) {
+                type = 'perfect';
+                icon = '🎉';
+                title = 'Perfect Match!';
+                message = 'You have all the required skills!';
+            } else if (percentage >= 50) {
+                type = 'good';
+                icon = '👍';
+                title = `Good Match (${percentage}%)`;
+                message = 'You have some of the required skills.';
+            } else if (percentage > 0) {
+                icon = '📈';
+                title = `Low Match (${percentage}%)`;
+                message = 'You need more skills for this course.';
+            }
+            
+            let html = `
+                <div class="match-result ${type}">
+                    <div class="icon">${icon}</div>
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                    ${required.length > 0 ? `
+                        <div class="skill-check-list">
+                            ${required.map(s => `
+                                <span class="check ${userSkills.includes(s) ? 'has' : 'missing'}">
+                                    ${userSkills.includes(s) ? '✅' : '❌'} ${s}
+                                </span>
+                            `).join('')}
+                        </div>
+                    ` : '<p style="color:var(--gray);">🌟 No prerequisites required!</p>'}
+                    ${missing.length > 0 ? `<p style="color:var(--gray);font-size:0.85rem;margin-top:8px;">💡 Missing: ${missing.join(', ')}</p>` : ''}
+                    ${missing.length > 0 ? `<a href="/profile" class="btn btn-secondary btn-sm">Update Skills</a>` : ''}
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        async function enrollCourse() {
+            const required = courseData.required_skills || [];
+            const hasAll = required.every(s => userSkills.includes(s));
+            
+            if (required.length > 0 && !hasAll) {
+                alert('⚠️ You need all required skills to enroll!');
+                return;
+            }
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/enroll', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ course_id: courseData.id })
+                });
+                
+                if (response.ok) {
+                    alert('✅ Successfully enrolled!');
+                } else {
+                    const data = await response.json();
+                    alert(data.error || 'Enrollment failed');
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+            }
+        }
+
+        function saveCourse() {
+            alert(`💾 "${courseData.title}" saved for later!`);
+        }
+
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/login';
+        } else {
+            loadCourse();
+        }
+    </script>
+</body>
+</html>

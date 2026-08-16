@@ -1,0 +1,31 @@
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-brand">
+            <span class="nav-brand-icon">🎯</span> Big Pic
+        </a>
+        <ul class="nav-menu">
+            <li><a href="/recommendations">💕 Matches</a></li>
+            <li><a href="/courses">📚 Courses</a></li>
+            <li><a href="/profile">👤 Profile</a></li>
+            <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    // Logout functionality with confirm dialog
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Show confirm dialog
+        if (confirm('Are you sure you want to logout?')) {
+            // Clear local storage
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            
+            // Redirect to login page
+            window.location.href = '/login';
+        }
+    });
+</script>

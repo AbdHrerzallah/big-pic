@@ -1,0 +1,23 @@
+# Core
+Flask==2.3.3
+Werkzeug==2.3.7
+python-dotenv==1.0.0
+
+# Database - PostgreSQL driver
+psycopg2-binary==2.9.9
+
+# SQLAlchemy Core
+SQLAlchemy==2.0.19
+alembic==1.12.0
+
+# Authentication - Use passlib with pbkdf2 (no 72-byte limit)
+passlib==1.7.4
+
+# JWT
+PyJWT==2.8.0
+
+# Optional - for bcrypt compatibility (if you have existing bcrypt hashes)
+bcrypt==4.0.1
+
+# Optional
+Flask-CORS==4.0.0

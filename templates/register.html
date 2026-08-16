@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Big Pic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .auth-container {
+            background: linear-gradient(135deg, #FF6584 0%, #6C63FF 100%);
+        }
+        .auth-card {
+            max-width: 480px;
+        }
+        .skill-select-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+        .skill-select-wrapper select {
+            flex: 1;
+        }
+        .selected-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 12px;
+            min-height: 50px;
+            border: 2px dashed var(--light-gray);
+            margin-top: 10px;
+        }
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .skill-tag .remove {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .skill-tag .remove:hover {
+            opacity: 0.7;
+        }
+        .password-strength {
+            margin-top: 6px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--light-gray);
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .password-strength-bar.weak { background: var(--danger); width: 33%; }
+        .password-strength-bar.medium { background: var(--warning); width: 66%; }
+        .password-strength-bar.strong { background: var(--success); width: 100%; }
+        .category-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .category-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 20px;
+            background: white;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .terms-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .terms-check a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .terms-check a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">🎯</div>
+            <h1>Get Started</h1>
+            <p class="subtitle">Create your account and find your perfect match</p>
+            
+            <div id="errorMessage" style="display:none; background: #FADBD8; color: #B03A2E; padding: 12px; border-radius: 10px; margin-bottom: 16px;"></div>
+            <div id="successMessage" style="display:none; background: #D5F5E3; color: #1A7A42; padding: 12px; border-radius: 10px; margin-bottom: 16px;"></div>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Choose a username" required minlength="3" maxlength="20">
+                    <small class="form-hint">3-20 characters, letters and numbers only</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper" style="position:relative;">
+                        <input type="password" id="password" placeholder="Create a strong password" required minlength="6">
+                        <button type="button" class="toggle-password" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--gray);" onclick="togglePassword()">👁️</button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <small class="form-hint" id="passwordHint">Minimum 6 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>🎯 Your Skills</label>
+                    <small class="form-hint">Select skills you already have</small>
+                    
+                    <div class="skill-select-wrapper" style="margin-top: 8px;">
+                        <select id="skillSelect" class="skill-select" style="flex:1;padding:12px 16px;border:2px solid var(--light-gray);border-radius:12px;font-size:1rem;">
+                            <option value="">Select a skill...</option>
+                        </select>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addSkill()">Add</button>
+                    </div>
+                    
+                    <div class="selected-skills" id="selectedSkills">
+                        <span style="color: var(--gray); font-size: 0.9rem;">💡 Select skills you already know</span>
+                    </div>
+                    
+                    <div style="margin-top: 10px;">
+                        <small style="color: var(--gray);">Popular skills:</small>
+                        <div class="category-grid" id="categoryGrid"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="terms-check">
+                        <input type="checkbox" id="termsCheckbox" required>
+                        <span>I agree to the <a href="#" onclick="alert('Terms of Service'); return false;">Terms of Service</a> and <a href="#" onclick="alert('Privacy Policy'); return false;">Privacy Policy</a></span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="registerBtn">
+                    <span id="registerText">Create Account</span>
+                    <span id="registerSpinner" style="display:none;">⏳</span>
+                </button>
+            </form>
+            
+            <div class="auth-divider"><span>or</span></div>
+            
+            <div class="auth-links">
+                <p>Already have an account? <a href="/login">Sign In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ALL_SKILLS = [
+            { name: 'Python', category: 'Programming' },
+            { name: 'JavaScript', category: 'Programming' },
+            { name: 'HTML/CSS', category: 'Web Development' },
+            { name: 'React', category: 'Web Development' },
+            { name: 'Node.js', category: 'Web Development' },
+            { name: 'SQL', category: 'Database' },
+            { name: 'MongoDB', category: 'Database' },
+            { name: 'Machine Learning', category: 'AI/ML' },
+            { name: 'Data Analysis', category: 'Data Science' },
+            { name: 'Git', category: 'DevOps' },
+            { name: 'Docker', category: 'DevOps' },
+            { name: 'AWS', category: 'Cloud Computing' }
+        ];
+
+        let selectedSkills = [];
+
+        function loadSkills() {
+            const select = document.getElementById('skillSelect');
+            ALL_SKILLS.forEach(skill => {
+                const option = document.createElement('option');
+                option.value = skill.name;
+                option.textContent = skill.name;
+                select.appendChild(option);
+            });
+
+            const grid = document.getElementById('categoryGrid');
+            const categories = {};
+            ALL_SKILLS.forEach(s => {
+                if (!categories[s.category]) categories[s.category] = [];
+                categories[s.category].push(s.name);
+            });
+            Object.keys(categories).forEach(cat => {
+                categories[cat].forEach(skill => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'category-btn';
+                    btn.textContent = '+ ' + skill;
+                    btn.onclick = () => addSkillByName(skill);
+                    grid.appendChild(btn);
+                });
+            });
+        }
+
+        function addSkill() {
+            const select = document.getElementById('skillSelect');
+            const skill = select.value;
+            if (!skill) return alert('Please select a skill.');
+            if (selectedSkills.includes(skill)) return alert('Already added!');
+            selectedSkills.push(skill);
+            renderSkills();
+            select.value = '';
+        }
+
+        function addSkillByName(skill) {
+            if (selectedSkills.includes(skill)) return alert('Already added!');
+            selectedSkills.push(skill);
+            renderSkills();
+        }
+
+        function removeSkill(skill) {
+            selectedSkills = selectedSkills.filter(s => s !== skill);
+            renderSkills();
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('selectedSkills');
+            if (selectedSkills.length === 0) {
+                container.innerHTML = '<span style="color: var(--gray); font-size: 0.9rem;">💡 Select skills you already know</span>';
+                return;
+            }
+            container.innerHTML = selectedSkills.map(skill => `
+                <span class="skill-tag">
+                    ${skill}
+                    <span class="remove" onclick="removeSkill('${skill}')">×</span>
+                </span>
+            `).join('');
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const btn = document.querySelector('.toggle-password');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        document.getElementById('password').addEventListener('input', function() {
+            const p = this.value;
+            const bar = document.getElementById('passwordStrengthBar');
+            const hint = document.getElementById('passwordHint');
+            let strength = 0;
+            if (p.length >= 6) strength++;
+            if (p.length >= 10) strength++;
+            if (/[A-Z]/.test(p)) strength++;
+            if (/[a-z]/.test(p)) strength++;
+            if (/[0-9]/.test(p)) strength++;
+            if (/[^A-Za-z0-9]/.test(p)) strength++;
+            
+            if (p.length === 0) {
+                bar.className = 'password-strength-bar';
+                hint.textContent = 'Minimum 6 characters';
+                hint.style.color = '';
+            } else if (strength <= 2) {
+                bar.className = 'password-strength-bar weak';
+                hint.textContent = 'Weak - add more variety';
+                hint.style.color = '#E74C3C';
+            } else if (strength <= 4) {
+                bar.className = 'password-strength-bar medium';
+                hint.textContent = 'Medium - could be stronger';
+                hint.style.color = '#F39C12';
+            } else {
+                bar.className = 'password-strength-bar strong';
+                hint.textContent = 'Strong password! 💪';
+                hint.style.color = '#2ECC71';
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('termsCheckbox').checked;
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            
+            if (!username || !email || !password || !confirm) {
+                errorDiv.textContent = 'Please fill in all fields.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (username.length < 3 || username.length > 20 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+                errorDiv.textContent = 'Username must be 3-20 chars, letters/numbers/underscores only.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                errorDiv.textContent = 'Please enter a valid email address.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (password !== confirm) {
+                errorDiv.textContent = 'Passwords do not match.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!terms) {
+                errorDiv.textContent = 'Please agree to the Terms of Service.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            const btn = document.getElementById('registerBtn');
+            const text = document.getElementById('registerText');
+            const spinner = document.getElementById('registerSpinner');
+            btn.disabled = true;
+            text.style.display = 'none';
+            spinner.style.display = 'inline';
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password, skills: selectedSkills })
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    successDiv.textContent = 'Account created! Redirecting to login...';
+                    successDiv.style.display = 'block';
+                    localStorage.setItem('registeredUsername', username);
+                    setTimeout(() => window.location.href = '/login', 1500);
+                } else {
+                    errorDiv.textContent = data.error || 'Registration failed.';
+                    errorDiv.style.display = 'block';
+                    btn.disabled = false;
+                    text.style.display = 'inline';
+                    spinner.style.display = 'none';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Network error. Please try again.';
+                errorDiv.style.display = 'block';
+                btn.disabled = false;
+                text.style.display = 'inline';
+                spinner.style.display = 'none';
+            }
+        });
+
+        loadSkills();
+        renderSkills();
+
+        if (localStorage.getItem('token')) window.location.href = '/recommendations';
+    </script>
+</body>
+</html>

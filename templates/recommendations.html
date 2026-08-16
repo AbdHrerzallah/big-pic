@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Matches - Big Pic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .match-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        .match-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .match-card.perfect { border-left-color: var(--success); }
+        .match-card.high { border-left-color: var(--primary); }
+        .match-card.medium { border-left-color: var(--warning); }
+        .match-card.low { border-left-color: var(--gray); }
+        
+        .match-score {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .match-score.perfect { background: #D5F5E3; color: #1A7A42; }
+        .match-score.high { background: #D6EAF8; color: #1A5276; }
+        .match-score.medium { background: #FDEBD0; color: #B7950B; }
+        .match-score.low { background: var(--light-gray); color: var(--gray); }
+        
+        .match-badge {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .match-badge.perfect { background: #D5F5E3; color: #1A7A42; }
+        .match-badge.high { background: #D6EAF8; color: #1A5276; }
+        .match-badge.medium { background: #FDEBD0; color: #B7950B; }
+        .match-badge.low { background: var(--light-gray); color: var(--gray); }
+        
+        .skill-compare {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 8px 0;
+        }
+        .skill-compare .has { background: #D5F5E3; color: #1A7A42; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; }
+        .skill-compare .missing { background: #FADBD8; color: #B03A2E; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; }
+        
+        .match-details {
+            display: flex;
+            gap: 16px;
+            padding: 8px 0;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 12px;
+        }
+        .match-details span { font-size: 0.85rem; color: var(--gray); }
+        .match-details strong { color: var(--dark); }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .empty-state .icon { font-size: 4rem; margin-bottom: 16px; }
+        .empty-state h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .empty-state p { color: var(--gray); margin-bottom: 24px; }
+        
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+        .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .skills-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+        .skills-display .skill { background: var(--primary); color: white; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+        .skills-display .label { font-weight: 600; color: var(--dark); margin-right: 8px; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .stat-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .stat-card .number { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .stat-card .label { font-size: 0.85rem; color: var(--gray); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-brand-icon">🎯</span> Big Pic
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/recommendations" class="active">💕 Matches</a></li>
+                <li><a href="/courses">📚 Courses</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a href="/logout">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>💕 Your Course Matches</h1>
+            <p class="subtitle">Personalized recommendations based on your skills</p>
+        </div>
+        
+        <div id="skillsDisplay" class="skills-display">
+            <span class="label">Your Skills:</span>
+            <span style="color: var(--gray);">Loading...</span>
+        </div>
+        
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all" onclick="filterMatches('all')">All</button>
+            <button class="filter-btn" data-filter="perfect" onclick="filterMatches('perfect')">🎯 Perfect</button>
+            <button class="filter-btn" data-filter="high" onclick="filterMatches('high')">🔥 High</button>
+            <button class="filter-btn" data-filter="medium" onclick="filterMatches('medium')">📈 Medium</button>
+            <button class="filter-btn" data-filter="low" onclick="filterMatches('low')">💡 Low</button>
+        </div>
+        
+        <div id="matchesContainer">
+            <div style="text-align:center;padding:40px;color:var(--gray);">
+                <span style="font-size:2rem;display:block;margin-bottom:8px;">⏳</span>
+                Loading your matches...
+            </div>
+        </div>
+        
+        <div id="statsContainer"></div>
+    </div>
+
+    <script>
+        let allMatches = [];
+        let studentSkills = [];
+        let matchCards = [];
+
+        async function loadMatches() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) { window.location.href = '/login'; return; }
+                
+                const response = await fetch('/api/recommendations', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load matches');
+                
+                const data = await response.json();
+                allMatches = data.matches || [];
+                studentSkills = data.student_skills || [];
+                
+                renderSkills();
+                renderMatches(allMatches);
+                renderStats(allMatches);
+                
+            } catch (error) {
+                document.getElementById('matchesContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">😅</div>
+                        <h3>Error Loading Matches</h3>
+                        <p>${error.message}</p>
+                        <button class="btn btn-primary" onclick="loadMatches()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderSkills() {
+            const container = document.getElementById('skillsDisplay');
+            if (studentSkills.length === 0) {
+                container.innerHTML = `
+                    <span class="label">Your Skills:</span>
+                    <span style="color:var(--gray);">No skills added yet. <a href="/profile">Add skills</a></span>
+                `;
+                return;
+            }
+            container.innerHTML = `
+                <span class="label">Your Skills:</span>
+                ${studentSkills.map(s => `<span class="skill">${s}</span>`).join('')}
+                <a href="/profile" style="margin-left:auto;color:var(--primary);text-decoration:none;font-weight:500;">✏️ Edit</a>
+            `;
+        }
+
+        function renderMatches(matches) {
+            const container = document.getElementById('matchesContainer');
+            
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">🔍</div>
+                        <h3>No Matches Found</h3>
+                        <p>Add more skills to your profile to get better matches.</p>
+                        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                            <a href="/profile" class="btn btn-primary">Add Skills</a>
+                            <a href="/courses" class="btn btn-secondary">Browse Courses</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="grid grid-2" id="matchGrid">';
+            matches.forEach((match, i) => {
+                const type = match.match_score === 100 ? 'perfect' :
+                           match.match_score >= 70 ? 'high' :
+                           match.match_score >= 40 ? 'medium' : 'low';
+                
+                const hasSkills = match.course.required_skills.filter(s => studentSkills.includes(s));
+                const missingSkills = match.course.required_skills.filter(s => !studentSkills.includes(s));
+                
+                html += `
+                    <div class="match-card ${type}" data-type="${type}" style="animation-delay:${i * 0.05}s;">
+                        <div class="match-score ${type}">${Math.round(match.match_score)}%</div>
+                        <div class="match-badge ${type}">${type.toUpperCase()}</div>
+                        <h3 style="margin:4px 0;font-size:1.1rem;">${match.course.title}</h3>
+                        <p style="color:var(--gray);font-size:0.9rem;">👨‍🏫 ${match.course.instructor}</p>
+                        <p style="color:var(--dark);font-size:0.9rem;margin:8px 0;">${match.course.description}</p>
+                        
+                        <div class="skill-compare">
+                            ${match.course.required_skills.map(s => `
+                                <span class="${studentSkills.includes(s) ? 'has' : 'missing'}">
+                                    ${studentSkills.includes(s) ? '✅' : '❌'} ${s}
+                                </span>
+                            `).join('')}
+                            ${match.course.required_skills.length === 0 ? '<span style="color:var(--gray);font-size:0.85rem;">🌟 No prerequisites</span>' : ''}
+                        </div>
+                        
+                        <div class="match-details">
+                            <span>✅ You have: <strong>${hasSkills.length}</strong></span>
+                            <span>📋 Needed: <strong>${match.course.required_skills.length}</strong></span>
+                        </div>
+                        
+                        <div style="display:flex;gap:8px;margin-top:12px;">
+                            <a href="/course/${match.course.id}" class="btn btn-primary btn-sm" style="flex:1;">View →</a>
+                            ${match.match_score === 100 ? 
+                                `<button class="btn btn-success btn-sm" onclick="enroll(${match.course.id}, '${match.course.title}')">✅ Enroll</button>` :
+                                `<button class="btn btn-secondary btn-sm" onclick="saveCourse(${match.course.id}, '${match.course.title}')">💾 Save</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+            matchCards = document.querySelectorAll('.match-card');
+        }
+
+        function renderStats(matches) {
+            const container = document.getElementById('statsContainer');
+            const total = matches.length;
+            const perfect = matches.filter(m => m.match_score === 100).length;
+            const high = matches.filter(m => m.match_score >= 70 && m.match_score < 100).length;
+            const medium = matches.filter(m => m.match_score >= 40 && m.match_score < 70).length;
+            
+            container.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="number">${total}</div><div class="label">Total Matches</div></div>
+                    <div class="stat-card"><div class="number" style="color:var(--success);">${perfect}</div><div class="label">🎯 Perfect</div></div>
+                    <div class="stat-card"><div class="number" style="color:var(--primary);">${high}</div><div class="label">🔥 Great</div></div>
+                    <div class="stat-card"><div class="number" style="color:var(--warning);">${medium}</div><div class="label">📈 Good</div></div>
+                </div>
+            `;
+        }
+
+        function filterMatches(type) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`.filter-btn[data-filter="${type}"]`).classList.add('active');
+            
+            let visible = 0;
+            matchCards.forEach(card => {
+                const show = type === 'all' || card.dataset.type === type;
+                card.style.display = show ? 'block' : 'none';
+                if (show) visible++;
+            });
+            
+            const grid = document.getElementById('matchGrid');
+            if (visible === 0) {
+                const msg = document.createElement('div');
+                msg.className = 'empty-state';
+                msg.innerHTML = `<h3>No matches in this category</h3><button class="btn btn-primary" onclick="filterMatches('all')">Show All</button>`;
+                grid.parentNode.insertBefore(msg, grid);
+                grid.style.display = 'none';
+            } else {
+                const existing = document.querySelector('.empty-state');
+                if (existing) existing.remove();
+                grid.style.display = 'grid';
+            }
+        }
+
+        async function enroll(courseId, title) {
+            if (!confirm(`Enroll in "${title}"?`)) return;
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/enroll', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ course_id: courseId })
+                });
+                if (response.ok) {
+                    alert('✅ Successfully enrolled!');
+                    loadMatches();
+                } else {
+                    const data = await response.json();
+                    alert(data.error || 'Enrollment failed');
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+            }
+        }
+
+        function saveCourse(courseId, title) {
+            alert(`💾 "${title}" saved for later!`);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') filterMatches('all');
+            if (e.key === '2') filterMatches('perfect');
+            if (e.key === '3') filterMatches('high');
+            if (e.key === '4') filterMatches('medium');
+            if (e.key === '5') filterMatches('low');
+        });
+
+        // Initialize
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/login';
+        } else {
+            loadMatches();
+        }
+    </script>
+</body>
+</html><script>
+    // Logout with confirm
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
+        }
+    });
+</script>

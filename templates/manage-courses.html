@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Courses - Big Pic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .manage-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .page-header h1 {
+            margin: 0;
+        }
+        .course-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .course-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .course-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .course-info h3 {
+            margin: 0 0 4px 0;
+            color: var(--dark);
+        }
+        .course-info p {
+            margin: 4px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .course-info .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .course-info .skills .skill-tag {
+            background: var(--bg);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--dark);
+        }
+        .course-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.85rem;
+        }
+        .btn-edit {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-edit:hover {
+            background: var(--primary-dark);
+        }
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #C0392B;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+        }
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+        .btn-secondary:hover {
+            background: #c8d0d8;
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #C0392B;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .modal-header h2 {
+            margin: 0;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        .modal-close:hover {
+            color: var(--dark);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+        }
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .skill-select-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 8px;
+            min-height: 50px;
+            border: 2px solid var(--light-gray);
+        }
+        .skill-select-grid .skill-option {
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .skill-select-grid .skill-option:hover {
+            border-color: var(--primary);
+        }
+        .skill-select-grid .skill-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .btn-group .btn {
+            flex: 1;
+        }
+        .notification {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .notification.success {
+            background: #D5F5E3;
+            color: #1A7A42;
+            border: 1px solid #82E0AA;
+            display: block;
+        }
+        .notification.error {
+            background: #FADBD8;
+            color: #B03A2E;
+            border: 1px solid #F1948A;
+            display: block;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+        .empty-state h3 { margin: 0 0 8px 0; }
+        .empty-state p { color: var(--gray); }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="nav-brand-icon">🎯</span> Big Pic
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/recommendations">💕 Matches</a></li>
+                <li><a href="/courses">📚 Courses</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a href="/manage-courses" class="active">⚙️ Manage</a></li>
+                <li><a href="#" id="logoutBtn">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="manage-container">
+            <!-- Header -->
+            <div class="page-header">
+                <div>
+                    <h1>⚙️ Manage Courses</h1>
+                    <p style="color: var(--gray);">Create, edit, and delete courses</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddCourseModal()">➕ Add New Course</button>
+            </div>
+
+            <!-- Notification -->
+            <div id="notification" class="notification"></div>
+
+            <!-- Course List -->
+            <div id="courseList">
+                <div style="text-align:center;padding:40px;color:var(--gray);">
+                    <span style="font-size:2rem;display:block;margin-bottom:8px;">⏳</span>
+                    Loading courses...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Course Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Course</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            
+            <input type="hidden" id="editCourseId">
+            
+            <div id="modalNotification" class="notification"></div>
+
+            <div class="form-group">
+                <label for="courseTitle">Course Title *</label>
+                <input type="text" id="courseTitle" placeholder="e.g., Python Programming">
+            </div>
+
+            <div class="form-group">
+                <label for="courseDescription">Description *</label>
+                <textarea id="courseDescription" placeholder="Describe the course content"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="courseInstructor">Instructor *</label>
+                    <input type="text" id="courseInstructor" placeholder="e.g., Dr. Sarah Johnson">
+                </div>
+                <div class="form-group">
+                    <label for="courseLevel">Level *</label>
+                    <select id="courseLevel">
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate" selected>Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="courseCategory">Category *</label>
+                <input type="text" id="courseCategory" placeholder="e.g., Programming, Data Science">
+            </div>
+
+            <div class="form-group">
+                <label>Required Skills</label>
+                <p style="color: var(--gray); font-size: 0.9rem; margin: 0 0 8px 0;">
+                    Click on skills to select/deselect
+                </p>
+                <div class="skill-select-grid" id="skillsContainer">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="saveCourse()">💾 Save Course</button>
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>⚠️ Delete Course</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">×</button>
+            </div>
+            <p>Are you sure you want to delete this course? This action cannot be undone.</p>
+            <div class="btn-group">
+                <button class="btn btn-danger" onclick="confirmDelete()">🗑️ Delete</button>
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ LOGOUT ============
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '/login';
+            }
+        });
+
+        // ============ STATE ============
+        let allCourses = [];
+        let allSkills = [];
+        let deleteCourseId = null;
+
+        // ============ LOAD DATA ============
+        async function loadData() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = '/login';
+                return;
+            }
+
+            try {
+                // Load courses
+                const coursesRes = await fetch('/api/courses', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const coursesData = await coursesRes.json();
+                allCourses = coursesData.courses || [];
+
+                // Load skills
+                const skillsRes = await fetch('/api/user/skills', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const skillsData = await skillsRes.json();
+                allSkills = skillsData.all_skills || [];
+
+                renderCourses();
+                loadSkillsIntoModal();
+
+            } catch (error) {
+                showNotification('Failed to load data: ' + error.message, 'error');
+            }
+        }
+
+        // ============ RENDER COURSES ============
+        function renderCourses() {
+            const container = document.getElementById('courseList');
+            
+            if (allCourses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📚</div>
+                        <h3>No Courses Yet</h3>
+                        <p>Click "Add New Course" to create your first course.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = allCourses.map(course => `
+                <div class="course-card">
+                    <div class="course-info">
+                        <h3>${course.title}</h3>
+                        <p>👨‍🏫 ${course.instructor} • ${course.level} • ${course.category}</p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">${course.description}</p>
+                        <div class="skills">
+                            ${course.required_skills.length > 0 ? 
+                                course.required_skills.map(s => `<span class="skill-tag">${s}</span>`).join('') :
+                                '<span style="font-size: 0.8rem; color: var(--gray);">No prerequisites</span>'
+                            }
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-edit btn-sm" onclick="editCourse(${course.id})">✏️ Edit</button>
+                        <button class="btn btn-delete btn-sm" onclick="deleteCourse(${course.id})">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ LOAD SKILLS INTO MODAL ============
+        function loadSkillsIntoModal(selectedSkills = []) {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = allSkills.map(skill => `
+                <span class="skill-option ${selectedSkills.includes(skill.name) ? 'selected' : ''}" 
+                      onclick="toggleSkill(this)">
+                    ${skill.name}
+                </span>
+            `).join('');
+        }
+
+        function toggleSkill(element) {
+            element.classList.toggle('selected');
+        }
+
+        function getSelectedSkills() {
+            const elements = document.querySelectorAll('#skillsContainer .skill-option.selected');
+            return Array.from(elements).map(el => el.textContent.trim());
+        }
+
+        // ============ OPEN ADD COURSE MODAL ============
+        function openAddCourseModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Course';
+            document.getElementById('editCourseId').value = '';
+            document.getElementById('courseTitle').value = '';
+            document.getElementById('courseDescription').value = '';
+            document.getElementById('courseInstructor').value = '';
+            document.getElementById('courseLevel').value = 'Intermediate';
+            document.getElementById('courseCategory').value = '';
+            loadSkillsIntoModal([]);
+            document.getElementById('courseModal').classList.add('show');
+            clearModalNotification();
+        }
+
+        // ============ EDIT COURSE ============
+        async function editCourse(courseId) {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/course/${courseId}`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+
+                if (!response.ok) throw new Error('Failed to load course');
+
+                const data = await response.json();
+                const course = data.course;
+
+                document.getElementById('modalTitle').textContent = 'Edit Course';
+                document.getElementById('editCourseId').value = courseId;
+                document.getElementById('courseTitle').value = course.title;
+                document.getElementById('courseDescription').value = course.description;
+                document.getElementById('courseInstructor').value = course.instructor;
+                document.getElementById('courseLevel').value = course.level;
+                document.getElementById('courseCategory').value = course.category;
+                loadSkillsIntoModal(course.required_skills || []);
+                document.getElementById('courseModal').classList.add('show');
+                clearModalNotification();
+
+            } catch (error) {
+                showNotification('Failed to load course: ' + error.message, 'error');
+            }
+        }
+
+        // ============ SAVE COURSE ============
+        async function saveCourse() {
+            const courseId = document.getElementById('editCourseId').value;
+            const title = document.getElementById('courseTitle').value.trim();
+            const description = document.getElementById('courseDescription').value.trim();
+            const instructor = document.getElementById('courseInstructor').value.trim();
+            const level = document.getElementById('courseLevel').value;
+            const category = document.getElementById('courseCategory').value.trim();
+            const requiredSkills = getSelectedSkills();
+
+            if (!title || !description || !instructor || !category) {
+                showModalNotification('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const url = courseId ? `/api/courses/${courseId}/update` : '/api/courses/create';
+                const method = courseId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({
+                        title,
+                        description,
+                        instructor,
+                        level,
+                        category,
+                        required_skills: requiredSkills
+                    })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    showModalNotification('✅ Course saved successfully!', 'success');
+                    setTimeout(() => {
+                        closeModal();
+                        loadData();
+                    }, 1000);
+                } else {
+                    showModalNotification('❌ ' + (data.error || 'Failed to save course'), 'error');
+                }
+            } catch (error) {
+                showModalNotification('❌ Network error. Please try again.', 'error');
+            }
+        }
+
+        // ============ DELETE COURSE ============
+        function deleteCourse(courseId) {
+            deleteCourseId = courseId;
+            document.getElementById('deleteModal').classList.add('show');
+        }
+
+        async function confirmDelete() {
+            if (!deleteCourseId) return;
+            
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch(`/api/courses/${deleteCourseId}/delete`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    closeDeleteModal();
+                    loadData();
+                    showNotification('✅ Course deleted successfully!', 'success');
+                } else {
+                    alert('Failed to delete course: ' + (data.error || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+            }
+        }
+
+        // ============ MODAL HELPERS ============
+        function closeModal() {
+            document.getElementById('courseModal').classList.remove('show');
+            document.getElementById('editCourseId').value = '';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('show');
+            deleteCourseId = null;
+        }
+
+        function showModalNotification(message, type) {
+            const notification = document.getElementById('modalNotification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+        }
+
+        function clearModalNotification() {
+            const notification = document.getElementById('modalNotification');
+            notification.className = 'notification';
+            notification.textContent = '';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+            setTimeout(() => {
+                notification.className = 'notification';
+            }, 5000);
+        }
+
+        // ============ INIT ============
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/login';
+        } else {
+            loadData();
+        }
+
+        // Close modals on outside click
+        document.getElementById('courseModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+        document.getElementById('deleteModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDeleteModal();
+        });
+    </script>
+</body>
+</html>

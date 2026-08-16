@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - Big Pic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .course-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .course-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .course-card .level {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .course-card .level.beginner { background: #D5F5E3; color: #1A7A42; }
+        .course-card .level.intermediate { background: #FDEBD0; color: #B7950B; }
+        .course-card .level.advanced { background: #FADBD8; color: #B03A2E; }
+        
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+        .filters input, .filters select {
+            padding: 10px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 150px;
+        }
+        .filters input:focus, .filters select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span class="nav-brand-icon">🎯</span> Big Pic</a>
+            <ul class="nav-menu">
+                <li><a href="/recommendations">💕 Matches</a></li>
+                <li><a href="/courses" class="active">📚 Courses</a></li>
+                <li><a href="/profile">👤 Profile</a></li>
+                <li><a href="/logout">🚪 Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="page-header">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                <div>
+                    <h1>📚 All Courses</h1>
+                    <p class="subtitle">Browse all available courses</p>
+                </div>
+                <span class="badge" style="background:var(--primary);color:white;padding:8px 20px;font-size:0.9rem;" id="courseCount">0 courses</span>
+            </div>
+            
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 Search courses..." oninput="filterCourses()">
+                <select id="levelFilter" onchange="filterCourses()">
+                    <option value="">All Levels</option>
+                    <option value="Beginner">🌟 Beginner</option>
+                    <option value="Intermediate">⚡ Intermediate</option>
+                    <option value="Advanced">🔥 Advanced</option>
+                </select>
+                <select id="categoryFilter" onchange="filterCourses()">
+                    <option value="">All Categories</option>
+                    <option value="Programming">💻 Programming</option>
+                    <option value="Web Development">🌐 Web Development</option>
+                    <option value="Data Science">📊 Data Science</option>
+                    <option value="AI/ML">🤖 AI/ML</option>
+                    <option value="Database">🗄️ Database</option>
+                    <option value="DevOps">🚀 DevOps</option>
+                    <option value="Cloud Computing">☁️ Cloud Computing</option>
+                </select>
+                <button class="btn btn-secondary btn-sm" onclick="resetFilters()">🔄 Reset</button>
+            </div>
+        </div>
+        
+        <div id="coursesContainer">
+            <div style="text-align:center;padding:40px;color:var(--gray);">
+                <span style="font-size:2rem;display:block;margin-bottom:8px;">⏳</span>
+                Loading courses...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allCourses = [];
+
+        async function loadCourses() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) { window.location.href = '/login'; return; }
+                
+                const response = await fetch('/api/courses', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load courses');
+                
+                const data = await response.json();
+                allCourses = data.courses || [];
+                document.getElementById('courseCount').textContent = allCourses.length + ' courses';
+                renderCourses(allCourses);
+                
+            } catch (error) {
+                document.getElementById('coursesContainer').innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">😅</div>
+                        <h3>Error Loading Courses</h3>
+                        <p>${error.message}</p>
+                        <button class="btn btn-primary" onclick="loadCourses()">Retry</button>
+                    </div>
+                `;
+            }
+        }
+
+        function renderCourses(courses) {
+            const container = document.getElementById('coursesContainer');
+            
+            if (courses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📭</div>
+                        <h3>No Courses Found</h3>
+                        <p>Try adjusting your filters.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="grid grid-3" id="courseGrid">';
+            courses.forEach(course => {
+                html += `
+                    <div class="course-card" data-title="${course.title}" data-level="${course.level}" data-category="${course.category}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <span class="level ${course.level.toLowerCase()}">${course.level}</span>
+                            ${course.required_skills.length === 0 ? '<span style="background:#D6EAF8;color:#1A5276;padding:2px 10px;border-radius:12px;font-size:0.7rem;font-weight:600;">🌟 No Prerequisites</span>' : ''}
+                        </div>
+                        <h3 style="font-size:1.1rem;margin:4px 0;">${course.title}</h3>
+                        <p style="color:var(--gray);font-size:0.9rem;">👨‍🏫 ${course.instructor}</p>
+                        <p style="color:var(--dark);font-size:0.9rem;margin:8px 0;">${course.description}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;">
+                            <span class="tag tag-category">${course.category}</span>
+                            ${course.required_skills.map(s => `<span class="tag tag-skill">📌 ${s}</span>`).join('')}
+                        </div>
+                        <a href="/course/${course.id}" class="btn btn-primary btn-sm" style="width:100%;text-align:center;margin-top:8px;">View Details →</a>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function filterCourses() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const level = document.getElementById('levelFilter').value;
+            const category = document.getElementById('categoryFilter').value;
+            
+            const filtered = allCourses.filter(c => {
+                const matchSearch = c.title.toLowerCase().includes(search) || c.description.toLowerCase().includes(search);
+                const matchLevel = !level || c.level === level;
+                const matchCategory = !category || c.category === category;
+                return matchSearch && matchLevel && matchCategory;
+            });
+            
+            renderCourses(filtered);
+            document.getElementById('courseCount').textContent = filtered.length + ' courses';
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('levelFilter').value = '';
+            document.getElementById('categoryFilter').value = '';
+            filterCourses();
+        }
+
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/login';
+        } else {
+            loadCourses();
+        }
+    </script>
+</body>
+</html>

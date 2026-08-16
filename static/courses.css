@@ -1,0 +1,2202 @@
+/* ============================================
+   BIG PIC - Courses & Recommendations Styles
+   Course Recommendation Platform
+   ============================================ */
+
+/* ============ COURSES PAGE ============ */
+
+/* Header */
+.page-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    color: #2d3748;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.page-header .subtitle {
+    color: #718096;
+    font-size: 1rem;
+    margin: 0.25rem 0 0 0;
+}
+
+.header-stats {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-input,
+.filter-select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    background: white;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.filter-input::placeholder {
+    color: #a0aec0;
+}
+
+.filter-results {
+    margin-top: 1rem;
+    color: #718096;
+    font-size: 0.95rem;
+}
+
+.filter-results strong {
+    color: #2d3748;
+}
+
+/* Course Grid */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    padding: 0.5rem 0;
+}
+
+/* Course Card */
+.course-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    border-color: #667eea;
+}
+
+.course-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.course-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Level Badges - Fixed: added proper classes */
+.course-badge.level-beginner {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.course-badge.level-intermediate {
+    background: #fefcbf;
+    color: #744210;
+}
+
+.course-badge.level-advanced {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.no-prereq {
+    background: #bee3f8;
+    color: #2b6cb0;
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+.course-title {
+    color: #2d3748;
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
+}
+
+.course-instructor {
+    color: #718096;
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.course-instructor .icon {
+    font-size: 1rem;
+}
+
+.course-description {
+    color: #4a5568;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1rem 0;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Tags */
+.course-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.category-tag {
+    background: #e9d8fd;
+    color: #6b46c1;
+}
+
+.skill-tag {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+/* Card Footer */
+.course-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f4ff;
+}
+
+.skill-count {
+    color: #a0aec0;
+    font-size: 0.8rem;
+}
+
+.course-card-footer .btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.empty-state p {
+    color: #718096;
+    font-size: 1rem;
+    margin: 0 0 1.5rem 0;
+}
+
+.empty-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.empty-tips {
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background: #f7fafc;
+    border-radius: 8px;
+}
+
+.empty-tips h4 {
+    color: #2d3748;
+    margin: 0 0 0.5rem 0;
+}
+
+.empty-tips ul {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: #4a5568;
+}
+
+.empty-tips ul li {
+    margin: 0.25rem 0;
+}
+
+/* ============ RECOMMENDATIONS / MATCHES PAGE ============ */
+
+/* Skills Display */
+.skills-display {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    margin-top: 1rem;
+    border: 1px solid #e2e8f0;
+}
+
+.skills-label {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.9rem;
+}
+
+.skill-badge-owned {
+    background: #c6f6d5;
+    color: #22543d;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.no-skills-warning {
+    color: #e53e3e;
+    font-size: 0.9rem;
+}
+
+.no-skills-warning a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.no-skills-warning a:hover {
+    text-decoration: underline;
+}
+
+.edit-skills-link {
+    margin-left: auto;
+    color: #667eea;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.edit-skills-link:hover {
+    text-decoration: underline;
+}
+
+/* Match Filters */
+.match-filters {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    background: white;
+    color: #4a5568;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.filter-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Match Grid */
+.match-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    padding: 0.5rem 0;
+}
+
+/* Match Card */
+.match-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Match Card Types */
+.match-card.perfect-match {
+    border-color: #48bb78;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fff4 100%);
+}
+
+.match-card.high-match {
+    border-color: #4299e1;
+    background: linear-gradient(135deg, #ffffff 0%, #ebf8ff 100%);
+}
+
+.match-card.medium-match {
+    border-color: #ed8936;
+    background: linear-gradient(135deg, #ffffff 0%, #fffff0 100%);
+}
+
+.match-card.low-match {
+    border-color: #a0aec0;
+    background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+}
+
+/* Match Badge */
+.match-badge-container {
+    margin-bottom: 1rem;
+}
+
+.match-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.match-badge.perfect {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.match-badge.high {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.match-badge.medium {
+    background: #fefcbf;
+    color: #744210;
+}
+
+.match-badge.low {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.badge-icon {
+    font-size: 1rem;
+}
+
+/* Match Score Circle */
+.match-score-circle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 60px;
+    height: 60px;
+}
+
+.match-score-svg {
+    width: 60px;
+    height: 60px;
+    transform: rotate(-90deg);
+}
+
+.match-score-bg {
+    fill: none;
+    stroke: #e2e8f0;
+    stroke-width: 3;
+}
+
+.match-score-fill {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.perfect-match .match-score-fill {
+    stroke: #48bb78;
+}
+
+.high-match .match-score-fill {
+    stroke: #4299e1;
+}
+
+.medium-match .match-score-fill {
+    stroke: #ed8936;
+}
+
+.low-match .match-score-fill {
+    stroke: #a0aec0;
+}
+
+.match-score-text {
+    fill: #2d3748;
+    font-size: 10px;
+    text-anchor: middle;
+    font-weight: 700;
+    transform: rotate(90deg);
+}
+
+/* Course Info in Match Card */
+.match-course-title {
+    color: #2d3748;
+    font-size: 1.2rem;
+    margin: 0 0 0.25rem 0;
+    padding-right: 60px;
+}
+
+.match-course-instructor {
+    color: #718096;
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.match-course-description {
+    color: #4a5568;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1rem 0;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Skills Comparison */
+.skills-comparison {
+    margin: 0.75rem 0;
+    padding: 0.75rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.skills-required,
+.missing-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.skills-required:last-child,
+.missing-skills:last-child {
+    margin-bottom: 0;
+}
+
+.skills-label-small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-right: 0.25rem;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.skill-tag.has-skill {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.skill-tag.missing-skill {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.no-prereq-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+/* Match Details Bar */
+.match-details-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.match-detail {
+    text-align: center;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #a0aec0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* Match Actions - For Recommendations Page */
+.match-actions-recommendations {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f4ff;
+}
+
+.match-actions-recommendations .btn {
+    flex: 1;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* Match Statistics */
+.match-statistics {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.match-statistics h3 {
+    color: #2d3748;
+    margin: 0 0 1rem 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+}
+
+.stat-card .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+.stat-card.perfect-stat .stat-number {
+    color: #48bb78;
+}
+
+.stat-card.high-stat .stat-number {
+    color: #4299e1;
+}
+
+.stat-card.medium-stat .stat-number {
+    color: #ed8936;
+}
+
+/* ============ COURSE DETAIL PAGE ============ */
+
+/* Back Link */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #e2e8f0;
+    text-decoration: underline;
+}
+
+/* Course Detail */
+.course-detail {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Course Header */
+.course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #f0f4ff;
+}
+
+.course-header h1 {
+    color: #2d3748;
+    font-size: 2rem;
+    margin: 0;
+    flex: 1;
+}
+
+.course-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Course Meta */
+.course-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background: #f7fafc;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.meta-icon {
+    font-size: 1.2rem;
+}
+
+.meta-label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.meta-value {
+    color: #2d3748;
+}
+
+/* Course Description */
+.course-description {
+    margin-bottom: 2rem;
+}
+
+.course-description h3 {
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.course-description p {
+    color: #4a5568;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Requirements */
+.course-requirements {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.course-requirements h3 {
+    color: #2d3748;
+    margin-bottom: 0.25rem;
+}
+
+.requirements-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skill-requirement {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.skill-requirement .skill-icon {
+    font-size: 1rem;
+}
+
+.skill-requirement .skill-name {
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.no-requirements {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: #f0fff4;
+    border-radius: 8px;
+    border: 1px solid #9ae6b4;
+}
+
+.no-requirements .skill-icon {
+    font-size: 1.5rem;
+}
+
+.no-requirements p {
+    margin: 0;
+    color: #22543d;
+    font-weight: 500;
+}
+
+/* Match Check Section */
+.match-check {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border: 2px dashed #e2e8f0;
+    border-radius: 8px;
+}
+
+.match-check h3 {
+    color: #2d3748;
+    margin-bottom: 0.25rem;
+}
+
+.match-check p {
+    color: #718096;
+    margin-bottom: 1rem;
+}
+
+.match-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Match Results */
+.match-perfect {
+    background: #f0fff4;
+    border: 2px solid #48bb78;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.match-perfect .match-icon {
+    font-size: 3rem;
+}
+
+.match-perfect h4 {
+    color: #22543d;
+    font-size: 1.3rem;
+    margin: 0.5rem 0;
+}
+
+.match-good {
+    background: #fffff0;
+    border: 2px solid #ed8936;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.match-good .match-icon {
+    font-size: 3rem;
+    text-align: center;
+    display: block;
+}
+
+.match-good h4 {
+    color: #744210;
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 0.5rem 0;
+}
+
+.match-low {
+    background: #fff5f5;
+    border: 2px solid #fc8181;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.match-low .match-icon {
+    font-size: 3rem;
+    text-align: center;
+    display: block;
+}
+
+.match-low h4 {
+    color: #742a2a;
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 0.5rem 0;
+}
+
+.match-none {
+    background: #f7fafc;
+    border: 2px solid #a0aec0;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.match-none .match-icon {
+    font-size: 3rem;
+}
+
+.match-none h4 {
+    color: #4a5568;
+    font-size: 1.3rem;
+    margin: 0.5rem 0;
+}
+
+.match-no-skills {
+    text-align: center;
+    padding: 1rem;
+}
+
+.match-no-skills .match-icon {
+    font-size: 3rem;
+}
+
+.match-no-skills p {
+    margin: 0.5rem 0;
+    color: #718096;
+}
+
+.skill-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.skill-check {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.skill-check.has {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.skill-check.missing {
+    border-color: #fc8181;
+    background: #fff5f5;
+}
+
+.skill-status {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-left: auto;
+}
+
+.skill-check.has .skill-status {
+    color: #48bb78;
+}
+
+.skill-check.missing .skill-status {
+    color: #fc8181;
+}
+
+.missing-skills-warning {
+    background: #fff5f5;
+    border: 1px solid #feb2b2;
+    padding: 1rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.missing-skills-warning p {
+    margin: 0.25rem 0;
+    color: #742a2a;
+}
+
+.missing-skills-warning .tip {
+    color: #718096;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Match Action Buttons - For Course Detail Page */
+.match-action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    justify-content: center;
+}
+
+/* Course Actions */
+.course-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #f0f4ff;
+}
+
+.course-actions .btn {
+    flex: 1;
+    padding: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 1rem;
+    color: #718096;
+}
+
+/* ============ PROFILE PAGE ============ */
+
+.profile-container {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.5s ease;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #f0f4ff;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar-emoji {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    color: white;
+    font-size: 2.5rem;
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+.avatar-status.online {
+    background: #48bb78;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h1 {
+    color: #2d3748;
+    font-size: 1.8rem;
+    margin: 0 0 0.25rem 0;
+}
+
+.profile-email {
+    color: #718096;
+    margin: 0 0 0.25rem 0;
+}
+
+.profile-joined {
+    color: #a0aec0;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 2rem;
+    margin-left: auto;
+}
+
+.profile-stats .stat-item {
+    text-align: center;
+}
+
+.profile-stats .stat-item .stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.profile-stats .stat-item .stat-label {
+    font-size: 0.8rem;
+    color: #a0aec0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Profile Sections */
+.profile-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #f0f4ff;
+}
+
+.section-header {
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+    color: #2d3748;
+    font-size: 1.3rem;
+    margin: 0 0 0.25rem 0;
+}
+
+.section-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Skills Manager */
+.skills-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.selected-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    min-height: 60px;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+    border: 2px dashed #e2e8f0;
+    align-items: center;
+}
+
+.selected-skills .skill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #667eea;
+    box-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+    animation: skillPop 0.3s ease;
+}
+
+@keyframes skillPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.selected-skills .skill-item .skill-name {
+    font-weight: 500;
+    color: #2d3748;
+}
+
+.selected-skills .skill-item .remove-skill {
+    background: none;
+    border: none;
+    color: #fc8181;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.selected-skills .skill-item .remove-skill:hover {
+    transform: scale(1.2);
+    color: #e53e3e;
+}
+
+.empty-skills-message {
+    text-align: center;
+    width: 100%;
+    padding: 1rem;
+}
+
+.empty-skills-message .empty-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.empty-skills-message p {
+    margin: 0.25rem 0;
+    color: #718096;
+}
+
+.empty-skills-message .empty-hint {
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+/* Add Skill Section */
+.add-skill-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.add-skill-input-group {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.add-skill-input-group .skill-select {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    transition: all 0.3s;
+}
+
+.add-skill-input-group .skill-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.save-skills-btn {
+    align-self: flex-start;
+}
+
+/* Skill Categories */
+.skill-categories {
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+}
+
+.skill-categories h4 {
+    color: #2d3748;
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
+}
+
+.skill-categories .category-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skill-categories .category-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.skill-categories .category-label {
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 0.85rem;
+    min-width: 120px;
+}
+
+.skill-categories .category-skill-tag {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #4a5568;
+}
+
+.skill-categories .category-skill-tag:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: scale(1.05);
+}
+
+/* Match Insights */
+.match-insights-content {
+    min-height: 100px;
+}
+
+.loading-insights {
+    text-align: center;
+    padding: 2rem;
+    color: #718096;
+}
+
+.loading-spinner {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.match-summary {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f7fafc;
+    border-radius: 8px;
+}
+
+.match-summary .match-stat {
+    text-align: center;
+}
+
+.match-summary .match-stat .stat-number {
+    font-size: 1.8rem;
+    color: #667eea;
+}
+
+.match-summary .match-stat .stat-label {
+    font-size: 0.8rem;
+    color: #a0aec0;
+}
+
+.match-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.match-details .match-item {
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    transition: all 0.3s;
+}
+
+.match-details .match-item:hover {
+    border-color: #667eea;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.match-details .match-item.perfect-match {
+    border-left: 4px solid #48bb78;
+}
+
+.match-details .match-item.partial-match {
+    border-left: 4px solid #ed8936;
+}
+
+.match-details .match-item.no-req-match {
+    border-left: 4px solid #4299e1;
+}
+
+.match-details .match-item-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.match-details .match-type-icon {
+    font-size: 1.2rem;
+}
+
+.match-details .match-course-title {
+    font-weight: 600;
+    color: #2d3748;
+    flex: 1;
+}
+
+.match-details .match-percentage {
+    font-weight: 700;
+    color: #667eea;
+    background: #ebf4ff;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+.match-details .match-item-details {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.match-details .match-skills-have,
+.match-details .match-skills-missing {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+}
+
+.match-details .match-skills-have span:first-child,
+.match-details .match-skills-missing span:first-child {
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.match-details .skill-tag-small {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.match-details .skill-tag-small.missing {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.match-details .match-view-link {
+    margin-top: 0.5rem;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.match-details .match-view-link:hover {
+    text-decoration: underline;
+}
+
+.more-matches {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.no-skills-insight,
+.error-insight {
+    text-align: center;
+    padding: 2rem;
+}
+
+.no-skills-insight .insight-icon,
+.error-insight .insight-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.no-skills-insight h4 {
+    color: #2d3748;
+    margin: 0 0 0.25rem 0;
+}
+
+.no-skills-insight p {
+    color: #718096;
+    margin: 0;
+}
+
+/* Enrolled Courses */
+.enrolled-courses {
+    min-height: 100px;
+}
+
+.empty-enrolled {
+    text-align: center;
+    padding: 2rem;
+}
+
+.empty-enrolled .empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.empty-enrolled p {
+    color: #718096;
+    margin: 0 0 1rem 0;
+}
+
+/* Enrolled Course Item */
+.enrolled-course-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.enrolled-course-item .enrolled-course-info h4 {
+    color: #2d3748;
+    margin: 0 0 0.25rem 0;
+}
+
+.enrolled-course-item .enrolled-course-info p {
+    color: #718096;
+    margin: 0 0 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.enrolled-course-item .enrolled-status {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.enrolled-course-item .enrolled-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 150px;
+}
+
+.enrolled-course-item .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    min-width: 80px;
+}
+
+.enrolled-course-item .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.enrolled-course-item .progress-text {
+    font-size: 0.85rem;
+    color: #4a5568;
+    font-weight: 500;
+    min-width: 40px;
+}
+
+/* Settings */
+.settings-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 1.5rem;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filter-group {
+        min-width: 100%;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .match-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .match-score-circle {
+        width: 50px;
+        height: 50px;
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+
+    .match-score-svg {
+        width: 50px;
+        height: 50px;
+    }
+
+    .match-course-title {
+        padding-right: 50px;
+        font-size: 1rem;
+    }
+
+    .match-filters {
+        justify-content: center;
+    }
+
+    .match-actions-recommendations {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .skills-display {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edit-skills-link {
+        margin-left: 0;
+    }
+
+    .match-details-bar {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .course-detail {
+        padding: 1.5rem;
+    }
+
+    .course-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .course-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .course-meta {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .course-actions {
+        flex-direction: column;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .profile-stats {
+        margin-left: 0;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .profile-avatar {
+        margin: 0 auto;
+    }
+
+    .add-skill-input-group {
+        flex-direction: column;
+    }
+
+    .add-skill-input-group .skill-select {
+        min-width: 100%;
+    }
+
+    .save-skills-btn {
+        align-self: stretch;
+    }
+
+    .skill-categories .category-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .skill-categories .category-label {
+        min-width: auto;
+    }
+
+    .match-summary {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .enrolled-course-item {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .enrolled-course-item .enrolled-progress {
+        flex-direction: column;
+    }
+
+    .settings-actions {
+        flex-direction: column;
+    }
+
+    .settings-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        padding: 1rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .course-card {
+        padding: 1rem;
+    }
+
+    .match-card {
+        padding: 1rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .empty-actions {
+        flex-direction: column;
+    }
+
+    .empty-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .profile-container {
+        padding: 1.5rem;
+    }
+
+    .profile-stats {
+        gap: 1rem;
+    }
+
+    .profile-stats .stat-item .stat-number {
+        font-size: 1.2rem;
+    }
+
+    .match-details .match-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .match-details .match-percentage {
+        align-self: flex-start;
+    }
+
+    .course-detail {
+        padding: 1rem;
+    }
+}
+
+/* ============ PRINT STYLES ============ */
+
+@media print {
+    .navbar,
+    .filters,
+    .filter-results,
+    .match-filters,
+    .match-actions-recommendations .btn,
+    .course-actions,
+    .match-check .btn,
+    .back-link,
+    .edit-skills-link,
+    .no-prereq {
+        display: none;
+    }
+
+    .course-card {
+        break-inside: avoid;
+        border: 1px solid #e2e8f0;
+        box-shadow: none;
+    }
+
+    .course-card:hover {
+        transform: none;
+        border-color: #e2e8f0;
+    }
+
+    .match-card {
+        break-inside: avoid;
+        border: 1px solid #e2e8f0;
+        box-shadow: none;
+    }
+
+    .match-card:hover {
+        transform: none;
+    }
+
+    .course-detail {
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .match-result {
+        border: 1px solid #e2e8f0;
+    }
+}
+
+/* ============ DARK MODE SUPPORT ============ */
+
+@media (prefers-color-scheme: dark) {
+    .page-header {
+        background: #1a202c;
+    }
+
+    .page-header h1 {
+        color: #f7fafc;
+    }
+
+    .course-card {
+        background: #2d3748;
+    }
+
+    .course-title {
+        color: #f7fafc;
+    }
+
+    .course-description {
+        color: #e2e8f0;
+    }
+
+    .filter-input,
+    .filter-select {
+        background: #2d3748;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+
+    .filter-input::placeholder {
+        color: #a0aec0;
+    }
+
+    .filter-results {
+        color: #a0aec0;
+    }
+
+    .empty-state {
+        background: #2d3748;
+    }
+
+    .empty-state h3 {
+        color: #f7fafc;
+    }
+
+    .empty-state p {
+        color: #a0aec0;
+    }
+
+    .match-card {
+        background: #2d3748;
+    }
+
+    .match-card.perfect-match {
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        border-color: #48bb78;
+    }
+
+    .match-card.high-match {
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        border-color: #4299e1;
+    }
+
+    .match-card.medium-match {
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        border-color: #ed8936;
+    }
+
+    .match-card.low-match {
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        border-color: #a0aec0;
+    }
+
+    .match-course-title {
+        color: #f7fafc;
+    }
+
+    .match-course-description {
+        color: #e2e8f0;
+    }
+
+    .match-statistics {
+        background: #2d3748;
+    }
+
+    .match-statistics h3 {
+        color: #f7fafc;
+    }
+
+    .stat-card {
+        background: #1a202c;
+    }
+
+    .stat-card .stat-number {
+        color: #f7fafc;
+    }
+
+    .profile-container {
+        background: #2d3748;
+    }
+
+    .profile-info h1 {
+        color: #f7fafc;
+    }
+
+    .profile-email {
+        color: #a0aec0;
+    }
+
+    .section-header h2 {
+        color: #f7fafc;
+    }
+
+    .selected-skills {
+        background: #1a202c;
+        border-color: #4a5568;
+    }
+
+    .selected-skills .skill-item {
+        background: #2d3748;
+        border-color: #667eea;
+    }
+
+    .selected-skills .skill-item .skill-name {
+        color: #f7fafc;
+    }
+
+    .add-skill-input-group .skill-select {
+        background: #2d3748;
+        color: #f7fafc;
+        border-color: #4a5568;
+    }
+
+    .skill-categories .category-skill-tag {
+        background: #2d3748;
+        color: #e2e8f0;
+        border-color: #4a5568;
+    }
+
+    .skill-categories .category-skill-tag:hover {
+        background: #667eea;
+        color: white;
+    }
+
+    .course-detail {
+        background: #2d3748;
+    }
+
+    .course-header h1 {
+        color: #f7fafc;
+    }
+
+    .course-description p {
+        color: #e2e8f0;
+    }
+
+    .course-requirements {
+        background: #1a202c;
+    }
+
+    .course-requirements h3 {
+        color: #f7fafc;
+    }
+
+    .skill-requirement {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+
+    .skill-requirement .skill-name {
+        color: #f7fafc;
+    }
+
+    .empty-skills-message p {
+        color: #a0aec0;
+    }
+
+    .empty-skills-message .empty-hint {
+        color: #718096;
+    }
+
+    .match-check {
+        background: #1a202c;
+        border-color: #4a5568;
+    }
+
+    .match-check h3 {
+        color: #f7fafc;
+    }
+
+    .match-check p {
+        color: #a0aec0;
+    }
+
+    .match-good {
+        background: #2d3748;
+    }
+
+    .match-low {
+        background: #2d3748;
+    }
+
+    .match-none {
+        background: #2d3748;
+    }
+
+    .missing-skills-warning {
+        background: #2d3748;
+    }
+}
+
+/* ============ ANIMATIONS ============ */
+
+.card-fade-in {
+    animation: cardFadeIn 0.5s ease forwards;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.match-card {
+    animation: cardFadeIn 0.5s ease forwards;
+}
+
+.match-card:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.match-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.match-card:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.match-card:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.match-card:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.match-card:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.match-card:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.match-card:nth-child(8) {
+    animation-delay: 0.4s;
+}
